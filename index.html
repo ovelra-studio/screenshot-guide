@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Screenshot Guide</title>
+<style>
+:root{font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#f7f1e8;color:#32252b;--accent:#783b54;--paper:#fffaf4;--line:#dfd0c5;--quiet:#605057}*{box-sizing:border-box}body{margin:0}main{width:min(1080px,calc(100% - 32px));margin:auto;padding:24px 0 42px}header{border-bottom:1px solid var(--line);padding-bottom:17px}h1,h2,p{margin:0}h1{font:400 clamp(2rem,5vw,3rem)/1.15 Georgia,"Songti SC",serif;margin:5px 0 9px}h2{font-size:1.06rem}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.14em;font-weight:750}.hint{color:var(--quiet);font-size:.85rem}.board{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.25fr);gap:15px;margin-top:16px;align-items:start}.stack{display:grid;gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.bar,.actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between}.row{margin-top:8px}.step{font-size:.76rem;margin-right:6px;color:var(--accent)}label.field{display:block;font-size:.86rem;font-weight:650;margin-top:8px}input[type=text],textarea{font:inherit;width:100%;border:1px solid #b7a6a1;border-radius:8px;background:#fff;padding:8px;color:#32252b;margin-top:4px;min-height:42px}textarea{resize:vertical}button,.picker span{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font:650 .83rem/1.4 system-ui,sans-serif;color:var(--accent);padding:7px 10px;background:white;border:1px solid #bbaba3;border-radius:8px;cursor:pointer}button:hover,.picker:hover span{background:#f4e6e7}button:disabled{opacity:.55;cursor:not-allowed}button[aria-pressed=true]{background:#f2e1e8;border-color:var(--accent)}button.primary{color:#fff;background:var(--accent);border-color:var(--accent)}button.primary:hover:not(:disabled){background:#602d44}.picker{display:inline-flex;position:relative}.picker input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}.drop{margin-top:10px;border:1px dashed #b1959e;padding:10px;border-radius:9px}.drop.active{background:#f1dfe6}:focus-visible,.picker:focus-within span{outline:3px solid #985873;outline-offset:3px}.steps{margin:9px 0;padding:0;list-style:none;display:grid;gap:4px;max-height:265px;overflow:auto}.steps li button{width:100%;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}.stage,.preview{margin-top:10px;background:#eee4db;padding:8px;border-radius:9px;overflow:hidden}.stage canvas,.preview canvas{display:block;width:auto;max-width:100%;max-height:540px;height:auto;margin:auto;box-shadow:0 3px 12px #452d3822}.stage canvas{touch-action:none;cursor:crosshair}.preview canvas{max-height:none;width:100%;max-width:550px}.status{min-height:1.35em;margin-top:7px;color:var(--quiet);font-size:.85rem}.error{color:#982748}.small-gap{margin-top:7px}dialog{width:min(680px,calc(100% - 28px));max-height:88vh;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:13px;padding:15px;overflow:auto}dialog::backdrop{background:#201421a8}[hidden]{display:none!important}@media(max-width:680px){main{width:calc(100% - 22px)}.board{grid-template-columns:minmax(0,1fr)}.card{padding:12px}}
+
+/* Studio edition */
+:root{background:#f6f1f7;color:#2d2533;--accent:#753957;--paper:#fffdfb;--line:#e4d9e5;--quiet:#615467}
+main{width:min(1180px,calc(100% - 48px));padding-top:33px}
+.masthead{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:4px 0 23px}
+.studio{display:flex;align-items:center;gap:8px;color:#783b5b;font-weight:760;letter-spacing:.14em;font-size:.69rem}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1;letter-spacing:-.06em;margin:11px 0 10px}
+h1 span{color:#995174}.intro{color:#62526a;font-size:.98rem}
+.privacy{display:grid;gap:2px;color:#644058;border:1px solid #e7d6e3;background:#fff6fa;padding:10px 14px;border-radius:11px;font-size:.78rem;white-space:nowrap}.privacy b{font-size:.86rem}
+.board{display:grid;grid-template-columns:minmax(255px,.63fr) minmax(0,1.37fr);grid-template-areas:"intake editor" "export editor";gap:14px 18px;align-items:start}.stack{display:contents}.intake{grid-area:intake}.export-card{grid-area:export}.editor-card{grid-area:editor}
+.card{padding:17px 18px;border-radius:17px;box-shadow:0 6px 22px #4e1e4b0a}
+h2{display:flex;align-items:center;gap:7px;min-height:32px}.step{margin:0;background:#f0e3ef;padding:3px 6px;border-radius:5px;letter-spacing:.045em}
+.drop{border-color:#c0a5bd;background:#faf4fb}.drop.active{background:#ead8ea}
+.steps li button{gap:8px}.steps li button span:first-child{font:600 .72rem ui-monospace,monospace;background:#f4e8f1;border-radius:6px;padding:4px;color:var(--accent)}.steps li button span:last-child{min-width:0}.steps li button[aria-pressed=true]{background:#f6eaf3;border-color:#b681a1}
+.empty-stage{display:grid;place-items:center;align-content:center;text-align:center;gap:8px;min-height:310px;margin-top:10px;padding:17px;border:1px dashed #d7c4d7;background:#faf5fa;border-radius:12px}.empty-stage strong{font:400 1.55rem Georgia,serif}.empty-stage p{max-width:325px}.stage,.preview{background:#eee7f0;padding:12px;border-radius:12px}
+@media(max-width:730px){main{width:calc(100% - 24px);padding-top:18px}.masthead{display:block;padding-bottom:15px}.privacy{display:inline-flex;gap:8px;margin-top:12px;white-space:normal}.board{grid-template-columns:minmax(0,1fr);grid-template-areas:"intake" "editor" "export"}.card{padding:13px}.empty-stage{min-height:220px}.stage,.preview{padding:8px}}
+</style></head><body><main>
+<header class="masthead"><div><div class="studio"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h4m12 0h4M12 2v4m0 12v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>OVELRA STUDIO / GUIDE MAKER</span></div><h1>Screenshot Guide<span>.</span></h1><p class="intro">Turn a few screenshots into one clear, shareable walkthrough.</p></div><div class="privacy"><b>Private by design</b><span>Files stay on your device</span></div></header>
+<div class="board"><div class="stack">
+<section class="card intake"><div class="bar"><h2><span class="step">01</span> Import screenshots</h2><button id="demo" type="button">Load example</button></div>
+<div class="drop" id="drop"><div class="actions"><label class="picker"><input id="files" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple aria-label="Add screenshots"><span>Add screenshots</span></label><span class="hint">or drop files here</span></div></div>
+<p id="importStatus" class="status" role="status"></p><ul id="steps" class="steps" aria-label="Step list"></ul>
+<div class="actions"><button type="button" id="up">Move up</button><button type="button" id="down">Move down</button><button type="button" id="remove">Delete step</button></div></section>
+
+</div>
+<section class="card editor-card"><h2><span class="step">02</span> Annotate your step</h2><div id="noStep" class="empty-stage"><svg viewBox="0 0 150 110" width="144" height="106" aria-hidden="true"><rect x="28" y="11" width="104" height="82" rx="12" fill="#eae1f0" stroke="#ccbcd6" transform="rotate(7 80 52)"/><rect x="15" y="18" width="104" height="82" rx="12" fill="#fffaf6" stroke="#d1bec8"/><path d="M29 35h76M29 50h55M29 66h43M29 81h65" stroke="#d9cfd9" stroke-width="5" stroke-linecap="round"/><ellipse cx="62" cy="65" rx="38" ry="12" fill="none" stroke="#834263" stroke-width="3"/><rect x="66" y="75" width="38" height="12" rx="2" fill="#272032"/></svg><strong>Your canvas is ready.</strong><p class="hint">Add screenshots or select <b>Load example</b> to see a finished walkthrough.</p></div>
+<div id="editor" hidden><label class="field">Step instructions<textarea id="caption" rows="2" maxlength="200" placeholder="e.g. Tap Settings in the top right."></textarea></label>
+<div class="row" aria-label="Annotation tools"><button id="circle" type="button" aria-pressed="true">Circle</button><button id="mask" type="button" aria-pressed="false">Redact</button><button id="undo" type="button">Undo last mark</button></div>
+<p class="hint small-gap" id="toolHint">Click and drag across the area you want to circle.</p>
+<div class="stage"><canvas id="draw" aria-label="Screenshot annotation area"></canvas></div><p class="hint small-gap">Redactions become solid pixels in the exported PNG, not removable layers. Draw a little beyond the edges of any sensitive content.</p></div></section>
+<section class="card export-card"><h2><span class="step">03</span> Export your guide</h2><label class="field">Guide title<input type="text" id="title" maxlength="70" placeholder="e.g. How to turn on dark mode"></label>
+<div class="row"><button id="review" type="button">Preview guide</button><button id="save" type="button" class="primary">Download PNG</button></div>
+<p id="exportStatus" class="status" role="status"></p><p class="hint">Before sharing, check the entire PNG for visible notifications, profile pictures, and account details. Share the exported PNG, not the originals.</p></section>
+</div>
+<dialog id="preview"><div class="bar"><h2>Export preview</h2><form method="dialog"><button>Close</button></form></div><div class="preview" id="previewHost"></div></dialog>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
+const MAX_STEPS=10,MAX_PIXELS=18000000;
+let steps=[],selected=-1,mode='circle',gesture=null,loading=false;
+function normalizedRect(a,b){return {x:clamp(Math.min(a.x,b.x)),y:clamp(Math.min(a.y,b.y)),w:Math.abs(clamp(a.x)-clamp(b.x)),h:Math.abs(clamp(a.y)-clamp(b.y))}}
+function paint(ctx,step,x,y,w,h,extra=null){
+ const marks=extra?[...step.marks,extra]:step.marks;
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);ctx.drawImage(step.image,x,y,w,h);
+ for(const m of marks.filter(z=>z.type==='circle')){ctx.beginPath();ctx.ellipse(x+(m.x+m.w/2)*w,y+(m.y+m.h/2)*h,m.w*w/2,m.h*h/2,0,0,Math.PI*2);ctx.strokeStyle='#b62642';ctx.lineWidth=Math.max(2,Math.min(7,w*.009));ctx.stroke();}
+ for(const m of marks.filter(z=>z.type==='mask')){const x1=Math.floor(x+m.x*w)-2,y1=Math.floor(y+m.y*h)-2,x2=Math.ceil(x+(m.x+m.w)*w)+2,y2=Math.ceil(y+(m.y+m.h)*h)+2;ctx.fillStyle='#241d23';ctx.fillRect(x1,y1,x2-x1,y2-y1);}
+ ctx.restore();
+}
+function wrapText(ctx,text,maxWidth){const out=[];for(const paragraph of text.replace(/\r\n?/g,'\n').split('\n')){let line='';for(const token of paragraph.match(/\s+|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[^\s\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu)||[]){if(line&&ctx.measureText(line+token).width>maxWidth){out.push(line.trimEnd());line=''}if(!line&&!token.trim())continue;if(ctx.measureText(token).width<=maxWidth){line+=token;continue}for(const ch of Array.from(token)){if(line&&ctx.measureText(line+ch).width>maxWidth){out.push(line);line=''}line+=ch}}out.push(line.trimEnd())}return out}
+function outputPlan(source,title,ctx){
+ const W=900,pad=32,wide=W-2*pad;
+ ctx.font='bold 42px system-ui, sans-serif';const titleLines=wrapText(ctx,title||'Screenshot Guide',wide-26);
+ let y=76+titleLines.length*53+28;
+ const parts=source.map((st,i)=>{
+  ctx.font='28px system-ui, sans-serif';const lines=wrapText(ctx,st.caption.trim(),wide-55).filter((v,k,a)=>v||k<a.length-1);
+  const maxW=wide-38, maxH=2000, sw=Math.min(maxW,Math.floor(maxH*st.w/st.h),st.w);
+  const w=Math.max(1,sw),h=Math.max(1,Math.round(w*st.h/st.w));
+  const part={st,i,lines,x:Math.floor((W-w)/2),y:y+80+lines.length*37,w,h,top:y,cardH:80+lines.length*37+h+22};
+  y+=part.cardH+20;return part;
+ });
+ const H=y+12;if(H>15800||H*W>MAX_PIXELS)throw Error('This guide is too tall. Export it in two parts or remove a few steps.');
+ return {W,H,pad,wide,titleLines,parts};
+}
+function makeOutput(source,title){
+ if(!source.length)throw Error('Add at least one screenshot.');
+ const c=document.createElement('canvas'),probe=c.getContext('2d'),p=outputPlan(source,title,probe);
+ c.width=p.W;c.height=p.H;const ctx=c.getContext('2d');ctx.fillStyle='#f5eff7';ctx.fillRect(0,0,p.W,p.H);
+ ctx.fillStyle='#7f4365';ctx.fillRect(0,0,p.W,9);
+ ctx.fillStyle='#753956';ctx.font='bold 17px system-ui, sans-serif';ctx.textBaseline='top';ctx.fillText('STEP-BY-STEP GUIDE',p.pad+6,36);
+ ctx.fillStyle='#34262d';ctx.font='bold 42px system-ui, sans-serif';ctx.textBaseline='top';p.titleLines.forEach((l,i)=>ctx.fillText(l,p.pad+6,65+i*53));
+ for(const part of p.parts){ctx.fillStyle='#fff';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(p.pad,part.top,p.wide,part.cardH,18);else ctx.rect(p.pad,part.top,p.wide,part.cardH);ctx.fill();
+  ctx.fillStyle='#eaddea';ctx.beginPath();ctx.arc(p.pad+40,part.top+31,17,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#6c3451';ctx.font='bold 19px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(String(part.i+1),p.pad+40,part.top+19);ctx.textAlign='start';
+  ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('Step '+(part.i+1),p.pad+71,part.top+15);
+  ctx.font='28px system-ui,sans-serif';ctx.fillStyle='#32252b';part.lines.forEach((l,i)=>ctx.fillText(l,p.pad+18,part.top+61+i*37));
+  paint(ctx,part.st,part.x,part.y,part.w,part.h);
+ }return c;
+}
+function msg(id,str,error=false){$(id).textContent=str;$(id).className='status'+(error?' error':'')}
+function textNode(tag,t){const e=document.createElement(tag);e.textContent=t;return e}
+function updateList(){
+ $('steps').replaceChildren();
+ steps.forEach((st,i)=>{const li=textNode('li',''),b=textNode('button',(i+1)+'. '+(st.caption.trim().split('\n')[0].slice(0,32)||st.name));b.type='button';b.replaceChildren(textNode('span',String(i+1).padStart(2,'0')),textNode('span',(st.caption.trim().split('\n')[0].slice(0,48)||st.name)));b.setAttribute('aria-pressed',String(i===selected));b.onclick=()=>{selected=i;gesture=null;update();};li.append(b);$('steps').append(li)});
+}
+function update(){
+ const active=steps[selected];$('editor').hidden=!active;$('noStep').hidden=!!active;
+ $('up').disabled=!active||selected===0;$('down').disabled=!active||selected===steps.length-1;$('remove').disabled=!active;$('review').disabled=$('save').disabled=!steps.length||loading;
+ updateList();if(active){$('caption').value=active.caption;renderCanvas()}
+}
+function renderCanvas(extra=null){
+ const a=steps[selected];if(!a)return;const c=$('draw');const w=Math.min(1000,a.w),h=Math.max(1,Math.round(w*a.h/a.w));
+ if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;paint(c.getContext('2d'),a,0,0,w,h,extra);$('undo').disabled=!a.marks.length;
+}
+function move(by){const n=selected+by;if(n<0||n>=steps.length)return;[steps[selected],steps[n]]=[steps[n],steps[selected]];selected=n;gesture=null;update()}
+function setTool(next){mode=next;$('circle').setAttribute('aria-pressed',String(next==='circle'));$('mask').setAttribute('aria-pressed',String(next==='mask'));$('toolHint').textContent=next==='circle'?'Click and drag across the area you want to circle.':'Drag a solid rectangle that fully covers the sensitive content.'}
+function coords(c,e){const r=c.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width),y:clamp((e.clientY-r.top)/r.height)}}
+const draw=$('draw');
+draw.onpointerdown=e=>{if(!steps[selected]||!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,start:coords(draw,e),step:steps[selected],type:mode};draw.setPointerCapture(e.pointerId)};
+draw.onpointermove=e=>{if(gesture?.id!==e.pointerId||gesture.step!==steps[selected])return;const r=normalizedRect(gesture.start,coords(draw,e));if(r.w&&r.h)renderCanvas({...r,type:gesture.type})};
+draw.onpointerup=e=>{if(gesture?.id!==e.pointerId)return;const g=gesture;gesture=null;const r=normalizedRect(g.start,coords(draw,e));if(g.step===steps[selected]&&r.w*draw.width>=2&&r.h*draw.height>=2){g.step.marks.push({...r,type:g.type});msg('exportStatus','')}renderCanvas()};
+draw.onpointercancel=()=>{gesture=null;renderCanvas()};
+$('caption').oninput=e=>{if(steps[selected])steps[selected].caption=e.target.value;updateList()};$('circle').onclick=()=>setTool('circle');$('mask').onclick=()=>setTool('mask');
+$('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);$('undo').onclick=()=>{steps[selected]?.marks.pop();renderCanvas()};
+$('remove').onclick=()=>{if(selected<0)return;steps.splice(selected,1);selected=Math.min(selected,steps.length-1);gesture=null;update()};
+async function decode(file){
+ if(!/\.(png|jpe?g|webp)$/i.test(file.name)||!file.size||file.size>15*1024*1024)throw Error('Choose a PNG, JPG, or WebP no larger than 15 MiB');
+ const u=URL.createObjectURL(file),im=new Image();
+ try{im.src=u;await im.decode();const {naturalWidth:w,naturalHeight:h}=im;
+  if(!w||!h||w*h>MAX_PIXELS)throw Error('This screenshot is too large or could not be read');
+  const scale=Math.min(1,1600/w,3500/h),image=document.createElement('canvas');image.width=Math.max(1,Math.round(w*scale));image.height=Math.max(1,Math.round(h*scale));image.getContext('2d').drawImage(im,0,0,image.width,image.height);return {image,w:image.width,h:image.height,caption:'',marks:[],name:file.name};
+ }finally{URL.revokeObjectURL(u)}
+}
+async function addFiles(items){
+ if(loading)return;const f=Array.from(items);if(!f.length)return;const initially=steps.length;loading=true;update();const problems=[];
+ for(const file of f){if(steps.length>=MAX_STEPS){problems.push('You can add up to 10 screenshots.');break}try{steps.push(await decode(file));}catch(e){problems.push(file.name+': '+(e.message||'could not read file'))}}
+ loading=false;if(steps.length>initially)selected=initially;msg('importStatus',problems.join('；')||'Screenshots added: '+(steps.length-initially)+'.',!!problems.length);update();
+}
+$('files').onchange=e=>{addFiles(Array.from(e.target.files));e.target.value=''};
+const drop=$('drop');for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('active')});
+drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('active')};drop.ondrop=e=>{e.preventDefault();drop.classList.remove('active');addFiles(e.dataTransfer.files)};
+function sample(k){
+ const c=document.createElement('canvas');c.width=620;c.height=405;const d=c.getContext('2d');d.fillStyle='#fcf6ee';d.fillRect(0,0,620,405);d.fillStyle='#eee1da';d.fillRect(22,18,576,68);
+ d.font='bold 29px system-ui, sans-serif';d.fillStyle='#30252a';d.fillText(k?'Display settings':'App settings',44,62);
+ for(let i=0;i<3;i++){d.fillStyle='white';d.fillRect(22,102+88*i,576,68);d.fillStyle='#30252a';d.font='25px system-ui, sans-serif';d.fillText((k?['Account ID: DEMO-1234','Dark mode','Text size']:['Account ID: DEMO-1234','Display settings','Notifications'])[i],44,145+88*i);}
+ if(k){d.fillStyle='#783b54';d.fillRect(480,207,74,34);d.fillStyle='white';d.beginPath();d.arc(535,224,12,0,2*Math.PI);d.fill();}
+ return {image:c,w:c.width,h:c.height,name:'Mock settings screenshot '+(k+1),caption:k?'Switch on Dark mode.':'In Settings, tap Display settings.',marks:[{type:'circle',x:k?.756:.05,y:.46,w:k?.165:.40,h:.16},{type:'mask',x:.063,y:.292,w:.57,h:.10}]};
+}
+$('demo').onclick=()=>{if(loading||steps.length&&!confirm('Replace the current steps with the example?'))return;steps=[sample(0),sample(1)];selected=0;$('title').value='How to turn on dark mode';msg('importStatus','Loaded two mock screenshots.');update()};
+$('review').onclick=()=>{try{const c=makeOutput(steps,$('title').value.trim());$('previewHost').replaceChildren(c);$('preview').showModal();}catch(e){msg('exportStatus',e.message,true)}};
+$('save').onclick=()=>{try{const c=makeOutput(steps,$('title').value.trim());c.toBlob(blob=>{if(!blob){msg('exportStatus','The browser could not generate the PNG. Try fewer steps.',true);return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Screenshot-Guide.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);msg('exportStatus','PNG created. Check your browser downloads.')},'image/png')}catch(e){msg('exportStatus',e.message,true)}};
+$('preview').addEventListener('close',()=>$('previewHost').replaceChildren());update();
+</script></body></html>
